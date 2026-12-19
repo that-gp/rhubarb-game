@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhubarb</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0f2a; overflow: hidden; font-family: system-ui, sans-serif; }
+  canvas { display: block; }
+  #hint { position: fixed; left: 0; right: 0; bottom: 16px; text-align: center; color: #c9d1ff; font-size: 16px; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hint">Arrow keys (or tap/click) to move Rhubarb</div>
+<script>
+// A tiny starting point: Rhubarb floats around space. Everything else is up to Evie and Grant.
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let W, H, stars = [];
+
+function resize() {
+  W = canvas.width = innerWidth;
+  H = canvas.height = innerHeight;
+  stars = Array.from({ length: 150 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.5 + 0.3 }));
+}
+addEventListener('resize', resize);
+resize();
+
+const rhubarb = { x: W / 2, y: H / 2, vx: 0, vy: 0, size: 40 };
+const keys = {};
+let target = null;
+
+addEventListener('keydown', e => { keys[e.key] = true; target = null; });
+addEventListener('keyup', e => { keys[e.key] = false; });
+addEventListener('pointerdown', e => { target = { x: e.clientX, y: e.clientY }; });
+
+function update() {
+  const speed = 0.6;
+  if (keys.ArrowLeft) rhubarb.vx -= speed;
+  if (keys.ArrowRight) rhubarb.vx += speed;
+  if (keys.ArrowUp) rhubarb.vy -= speed;
+  if (keys.ArrowDown) rhubarb.vy += speed;
+  if (target) {
+    const dx = target.x - rhubarb.x, dy = target.y - rhubarb.y;
+    const d = Math.hypot(dx, dy);
+    if (d < 5) target = null;
+    else { rhubarb.vx += dx / d * speed; rhubarb.vy += dy / d * speed; }
+  }
+  rhubarb.vx *= 0.9; rhubarb.vy *= 0.9;
+  rhubarb.x = Math.max(rhubarb.size, Math.min(W - rhubarb.size, rhubarb.x + rhubarb.vx));
+  rhubarb.y = Math.max(rhubarb.size, Math.min(H - rhubarb.size, rhubarb.y + rhubarb.vy));
+}
+
+// Placeholder look: a pinky-red blob (like rhubarb stalks) with one big eye and two antennae.
+// Change this once you decide what Rhubarb really looks like!
+function drawRhubarb(t) {
+  const { x, y, size } = rhubarb;
+  const bob = Math.sin(t / 300) * 4;
+  ctx.save();
+  ctx.translate(x, y + bob);
+  // antennae
+  ctx.strokeStyle = '#7ed957'; ctx.lineWidth = 4;
+  for (const side of [-1, 1]) {
+    ctx.beginPath(); ctx.moveTo(side * 12, -size * 0.8);
+    ctx.quadraticCurveTo(side * 22, -size * 1.4, side * 18, -size * 1.6); ctx.stroke();
+    ctx.fillStyle = '#7ed957'; ctx.beginPath(); ctx.arc(side * 18, -size * 1.6, 6, 0, Math.PI * 2); ctx.fill();
+  }
+  // body
+  ctx.fillStyle = '#e0457b';
+  ctx.beginPath(); ctx.ellipse(0, 0, size * 0.8, size, 0, 0, Math.PI * 2); ctx.fill();
+  // eye
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, -size * 0.2, size * 0.35, 0, Math.PI * 2); ctx.fill();
+  const lookX = Math.max(-1, Math.min(1, rhubarb.vx / 5)) * 6;
+  const lookY = Math.max(-1, Math.min(1, rhubarb.vy / 5)) * 6;
+  ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(lookX, -size * 0.2 + lookY, size * 0.15, 0, Math.PI * 2); ctx.fill();
+  // smile
+  ctx.strokeStyle = '#5a0f2a'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(0, size * 0.35, size * 0.25, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+  ctx.restore();
+}
+
+function loop(t) {
+  update();
+  ctx.fillStyle = '#0b0f2a'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#fff';
+  for (const s of stars) { ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill(); }
+  drawRhubarb(t);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
