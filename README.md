@@ -17,3 +17,6 @@ When the game changes, bump `VERSION` in `sw.js` so devices pick up the new copy
 
 ## Credits
 Font: [Fredoka](https://fonts.google.com/specimen/Fredoka), SIL Open Font License 1.1.
+
+## Claude app theme
+`.claude/skills/rhubarb-look` holds a pink and purple look for the Claude app when working on this project. In a new session, ask Claude to "turn on the Rhubarb theme".
