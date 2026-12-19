@@ -1,6 +1,6 @@
 // Saves the game on the device so it works with no internet.
 // Change VERSION whenever the game changes, so devices pick up the new copy.
-const VERSION = 'rhubarb-v2';
+const VERSION = 'rhubarb-v3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './fonts/fredoka-latin.woff2',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 

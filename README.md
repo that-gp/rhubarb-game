@@ -13,7 +13,12 @@ When the game changes, bump `VERSION` in `sw.js` so devices pick up the new copy
 
 ## Controls
 - Move: the joystick in the bottom-right corner (push up to jump), or the arrow keys
-- Action buttons in the bottom-left corner: Meow (V), Woof (B), Spin (X), Cartwheel (C), Punch / kick (Z), Jump (Space or Up)
+- Jump: push the joystick up, or press Space or Up
+- Action buttons in the bottom-left corner: Meow (V), Woof (B), Spin (X), Cartwheel (C), Punch / kick (Z), Rhubarb bomb (F)
+- Music on or off: the ♪ button in the top-right corner, or M
+
+## Levels
+Levels 1–3 are made by hand. After that the game makes new levels as you go, taking turns through Mermaid Island, Fairy Land, Let It Snow, Firework Sparkles and Birthday Party. Every 3rd level ends with a boss fight against Captain Gloop. Each theme has its own tune, made in the browser with no sound files.
 
 ## Credits
 Font: [Fredoka](https://fonts.google.com/specimen/Fredoka), SIL Open Font License 1.1.

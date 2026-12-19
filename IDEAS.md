@@ -12,17 +12,22 @@ A game made by Evie and Grant.
 - **Moving**: a joystick in the bottom-right corner (push up to jump), or the arrow keys.
 - **Action buttons** clustered in the bottom-left corner:
   - Punch / kick: takes turns punching and kicking, and knocks out a bad guy in front of you.
-  - Jump: also squishes bad guys if you land on them.
+  - Rhubarb bomb (replaced the jump button): an arcing throw that blows up bad guys nearby.
+  - Jump (joystick up): also squishes bad guys if you land on them.
   - Spin: knocks out bad guys on both sides. In the air you float down slowly (once per jump).
   - Cartwheel: a flipping jump that zooms forward and knocks out anything it hits (only from the ground).
   - Meow: bad guys nearby think it's cute and stop, confused (?).
   - Woof: bad guys nearby get scared and run away (!), even off cliffs.
 - 3 hearts per level. Fall in a hole or get hit and you lose one. There's a checkpoint flag halfway.
 - Collect gems. Get to Rhubarb's spaceship at the end of each level to finish it.
+- After level 3 the levels keep coming forever, made up by the game. They aren't harder. The themes go in turn: Mermaid Island, Fairy Land, Let It Snow, Firework Sparkles, Birthday Party.
+- **Boss**: Captain Gloop, a giant bad guy with a crown, at the end of every 3rd level. Force fields lock you in until he's beaten. He throws goo and stomps. Bombs do the most damage. Meow and woof work on him too.
+- **Music**: a different catchy tune for each theme, plus a boss tune. The ♪ button turns it off.
 
 ## Questions to figure out together
 - What's the story? Why is Rhubarb running to his spaceship? Who are the bad guys?
-- Should there be a boss at the end of level 3?
+- Does Captain Gloop need a better name?
+- Should the game remember which level you got up to?
 - Do the bad guys have a name?
 - Do gems do anything (extra hearts, unlock stuff)?
 
