@@ -229,10 +229,33 @@ function loadLevel(i) {
   parts = []; pops = []; bubble = null; shipLift = 0; bombs = []; goo = []; booms = []; fw = [];
   S.levelGems = 0; S.bossBanner = 0; S.shake = 0;
 }
-function startLevel(i) { loadLevel(i); S.mode = 'play'; S.t = 0; S.banner = 150; setMusic(lv.music); }
+// ---------- Saving ----------
+// Remembers the level you're up to and your gems, so you can carry on next time.
+let saved = null, newArmed = false, titleBtns = [];
+function readSave() {
+  try { const d = JSON.parse(localStorage.getItem('rhubarb-save')); saved = d && d.lvl > 0 ? { lvl: d.lvl | 0, gems: d.gems | 0 } : null; }
+  catch (_) { saved = null; }
+}
+function writeSave(lvl, gems) {
+  try { localStorage.setItem('rhubarb-save', JSON.stringify({ lvl, gems })); } catch (_) {}
+}
+readSave();
+function carryOn() { S.gems = saved.gems; startLevel(saved.lvl); }
+function newGame() { S.gems = 0; startLevel(0); }
+function startLevel(i) { loadLevel(i); S.mode = 'play'; S.t = 0; S.banner = 150; setMusic(lv.music); writeSave(i, S.gems); }
+// On the title screen with a save, "New game" needs a second tap so it can't wipe progress by accident.
+function pressNew() {
+  if (S.t < 25) return;
+  if (newArmed) newGame(); else { newArmed = true; sfx('flag'); }
+}
+function titleTap(x, y) {
+  if (S.t < 25) return;
+  const b = titleBtns.find(b => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
+  if (b && b.id === 'new') pressNew(); else next();
+}
 function next() {
   if (S.t < 25) return;
-  if (S.mode === 'title') { S.gems = 0; startLevel(0); }
+  if (S.mode === 'title') { if (saved) carryOn(); else newGame(); }
   else if (S.mode === 'done') startLevel(S.lvl + 1);
   else if (S.mode === 'over') startLevel(S.lvl);
 }
@@ -246,7 +269,7 @@ function held(k) {
   if (k === 'right') return kb.right || sx > 0.3;
   return false;
 }
-const KEYMAP = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'jump', ' ': 'jump', z: 'punch', x: 'spin', c: 'cart', v: 'meow', b: 'woof', f: 'bomb', m: 'music', Enter: 'enter' };
+const KEYMAP = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'jump', ' ': 'jump', z: 'punch', x: 'spin', c: 'cart', v: 'meow', b: 'woof', f: 'bomb', m: 'music', n: 'new', Enter: 'enter' };
 addEventListener('keydown', e => {
   const k = KEYMAP[e.key.length === 1 ? e.key.toLowerCase() : e.key];
   if (!k) return;
@@ -256,6 +279,7 @@ addEventListener('keydown', e => {
   if (k === 'left' || k === 'right') kb[k] = true;
   else if (k === 'enter') { if (S.mode !== 'play') next(); }
   else if (k === 'music') toggleMusic();
+  else if (k === 'new') { if (S.mode === 'title' && saved) pressNew(); }
   else { if (k === 'jump') kb.jump = true; act(k); flashBtn(k); }
 });
 addEventListener('keyup', e => {
@@ -264,7 +288,11 @@ addEventListener('keyup', e => {
 });
 function stickRelease() { stickId = null; sx = sy = 0; stickUp = false; knob.style.transform = ''; }
 addEventListener('blur', () => { kb.left = kb.right = kb.jump = false; stickRelease(); });
-cv.addEventListener('pointerdown', e => { e.preventDefault(); audio(); if (S.mode !== 'play') next(); });
+cv.addEventListener('pointerdown', e => {
+  e.preventDefault(); audio();
+  if (S.mode === 'title' && saved) { const r = cv.getBoundingClientRect(); titleTap(e.clientX - r.left, e.clientY - r.top); }
+  else if (S.mode !== 'play') next();
+});
 cv.addEventListener('contextmenu', e => e.preventDefault());
 
 const knob = document.getElementById('knob');
@@ -650,7 +678,7 @@ function updPlayer() {
   const cx = p.x + p.w / 2, cy = p.y + p.h / 2;
   for (const g of gems) if (!g.got && Math.hypot(g.x - cx, g.y - cy) < 26) { g.got = true; S.levelGems++; sfx('gem'); burst(g.x, g.y, '#8ff6ff', 8); }
   if (!cpOn && p.x > lv.cp * T) { cpOn = true; sfx('flag'); pop(lv.cp * T + 16, surfaceAt(lv.cp) - 70, 'Checkpoint!', '#ffd84a'); }
-  if (cx > lv.goal * T + 16 && !(boss && boss.alive)) { S.mode = 'done'; S.t = 0; S.gems += S.levelGems; setMusic(null); sfx('win'); burst(cx, cy, '#ffd84a', 20); }
+  if (cx > lv.goal * T + 16 && !(boss && boss.alive)) { S.mode = 'done'; S.t = 0; S.gems += S.levelGems; writeSave(S.lvl + 1, S.gems); setMusic(null); sfx('win'); burst(cx, cy, '#ffd84a', 20); }
 }
 
 function updEnemy(e) {
@@ -1200,6 +1228,29 @@ function panel(lines) {
   for (const [t, s, c] of lines) { y += s * k * 1.35; text(t, W / 2, y - s * k * 0.3, s * k, c); }
 }
 
+// Title screen when there's a saved game: a big "carry on" button and a small "new game" one.
+function drawTitleSaved(W, H) {
+  ctx.fillStyle = 'rgba(15,6,38,.55)'; ctx.fillRect(0, 0, W, H);
+  const k = Math.min(1, W / 520, H / 380), cx = W / 2;
+  let y = H / 2 - 150 * k;
+  text('Rhubarb', cx, y, 70 * k, '#ff7aa8'); y += 34 * k;
+  text('A space adventure by Evie and Grant', cx, y, 20 * k, '#fff'); y += 30 * k;
+  const bw = 330 * k, bh = 74 * k, sw = 220 * k, sh = 44 * k;
+  const cont = { id: 'go', x: cx - bw / 2, y, w: bw, h: bh };
+  const fresh = { id: 'new', x: cx - sw / 2, y: y + bh + 18 * k, w: sw, h: sh };
+  titleBtns = [cont, fresh];
+  const pulse = 1 + Math.sin(S.t / 12) * 0.03;
+  ctx.save(); ctx.translate(cx, cont.y + bh / 2); ctx.scale(pulse, pulse);
+  ctx.fillStyle = '#3b9a39'; rrect(-bw / 2, -bh / 2 + 5 * k, bw, bh, 18 * k); ctx.fill();
+  ctx.fillStyle = '#5cc95a'; rrect(-bw / 2, -bh / 2, bw, bh, 18 * k); ctx.fill();
+  ctx.restore();
+  text('Carry on', cx, cont.y + bh * 0.48, 28 * k, '#fff');
+  text(`Level ${saved.lvl + 1}: ${getLevel(saved.lvl).name}`, cx, cont.y + bh * 0.82, 16 * k, '#eaffea');
+  ctx.fillStyle = newArmed ? '#e0457b' : 'rgba(255,255,255,.16)'; rrect(fresh.x, fresh.y, sw, sh, 14 * k); ctx.fill();
+  text(newArmed ? 'Tap again to start over' : 'New game', cx, fresh.y + sh * 0.66, (newArmed ? 16 : 19) * k, '#fff');
+  if (!isTouch) text(newArmed ? 'Press N again to start from level 1' : 'Enter to carry on, N for a new game', cx, fresh.y + sh + 30 * k, 15 * k, '#d8ccff');
+}
+
 function draw() {
   const p = player;
   ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, dpr * scale * OY);
@@ -1258,7 +1309,8 @@ function draw() {
     ctx.globalAlpha = 1;
   }
   const tap = isTouch ? 'Tap' : 'Press Enter';
-  if (S.mode === 'title') panel([
+  if (S.mode === 'title' && saved) drawTitleSaved(W, H);
+  else if (S.mode === 'title') panel([
     ['Rhubarb', 70, '#ff7aa8'],
     ['A space adventure by Evie and Grant', 20, '#ffffff'],
     ['', 12, '#fff'],

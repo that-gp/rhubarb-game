@@ -17,6 +17,9 @@ When the game changes, bump `VERSION` in `sw.js` so devices pick up the new copy
 - Action buttons in the bottom-left corner: Meow (V), Woof (B), Spin (X), Cartwheel (C), Punch / kick (Z), Rhubarb bomb (F)
 - Music on or off: the ♪ button in the top-right corner, or M
 
+## Saving
+The game remembers the level you're up to and your gems. The title screen then shows **Carry on** (or Enter) and **New game** (or N). New game needs a second tap so it can't wipe your progress by accident. The save lives in the browser on that device, so it doesn't follow you between devices, and clearing Safari's website data wipes it.
+
 ## Levels
 Levels 1–3 are made by hand. After that the game makes new levels as you go, taking turns through Mermaid Island, Fairy Land, Let It Snow, Firework Sparkles and Birthday Party. Every 3rd level ends with a boss fight against Captain Gloop. Each theme has its own tune, made in the browser with no sound files.
 

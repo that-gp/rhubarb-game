@@ -22,12 +22,12 @@ A game made by Evie and Grant.
 - Collect gems. Get to Rhubarb's spaceship at the end of each level to finish it.
 - After level 3 the levels keep coming forever, made up by the game. They aren't harder. The themes go in turn: Mermaid Island, Fairy Land, Let It Snow, Firework Sparkles, Birthday Party.
 - **Boss**: Captain Gloop, a giant bad guy with a crown, at the end of every 3rd level. Force fields lock you in until he's beaten. He throws goo and stomps. Bombs do the most damage. Meow and woof work on him too.
+- **Saving**: the game remembers your level and gems. The title screen has Carry on and New game (tap twice to start over).
 - **Music**: a different catchy tune for each theme, plus a boss tune. The ♪ button turns it off.
 
 ## Questions to figure out together
 - What's the story? Why is Rhubarb running to his spaceship? Who are the bad guys?
 - Does Captain Gloop need a better name?
-- Should the game remember which level you got up to?
 - Do the bad guys have a name?
 - Do gems do anything (extra hearts, unlock stuff)?
 
