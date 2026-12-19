@@ -12,8 +12,8 @@ A side-scrolling space adventure starring Rhubarb, a pink alien with broccoli ha
 When the game changes, bump `VERSION` in `sw.js` so devices pick up the new copy next time they're online.
 
 ## Controls
-- Move: arrow keys, or hold the left/right side of the screen
-- Buttons: Meow (V), Woof (B), Spin (X), Cartwheel (C), Punch / kick (Z), Jump (Space or Up)
+- Move: the joystick in the bottom-right corner (push up to jump), or the arrow keys
+- Action buttons in the bottom-left corner: Meow (V), Woof (B), Spin (X), Cartwheel (C), Punch / kick (Z), Jump (Space or Up)
 
 ## Credits
 Font: [Fredoka](https://fonts.google.com/specimen/Fredoka), SIL Open Font License 1.1.

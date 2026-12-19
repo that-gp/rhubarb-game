@@ -9,12 +9,12 @@ A game made by Evie and Grant.
   2. Crystal Caves: spikes, bigger gaps, bad guys that hop.
   3. Moon Base: moving platforms over big gaps, faster bad guys, and flying bad guys with jetpacks.
 - **Bad guys**: aliens with green skin, glowing white eyes and black clothes.
-- **Moving**: left/right arrows, or touch and hold the left or right side of the screen.
-- **Action buttons** along the bottom:
+- **Moving**: a joystick in the bottom-right corner (push up to jump), or the arrow keys.
+- **Action buttons** clustered in the bottom-left corner:
   - Punch / kick: takes turns punching and kicking, and knocks out a bad guy in front of you.
   - Jump: also squishes bad guys if you land on them.
   - Spin: knocks out bad guys on both sides. In the air you float down slowly (once per jump).
-  - Cartwheel: a fast flip forward that knocks out anything it hits (only from the ground).
+  - Cartwheel: a flipping jump that zooms forward and knocks out anything it hits (only from the ground).
   - Meow: bad guys nearby think it's cute and stop, confused (?).
   - Woof: bad guys nearby get scared and run away (!), even off cliffs.
 - 3 hearts per level. Fall in a hole or get hit and you lose one. There's a checkpoint flag halfway.
