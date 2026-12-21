@@ -23,7 +23,10 @@ A game made by Evie and Grant.
 - After level 3 the levels keep coming forever, made up by the game. They aren't harder. The themes go in turn: Mermaid Island, Fairy Land, Let It Snow, Firework Sparkles, Birthday Party.
 - **Boss**: Captain Gloop, a giant bad guy with a crown, at the end of every 3rd level. Force fields lock you in until he's beaten. He throws goo and stomps. Bombs do the most damage. Meow and woof work on him too.
 - **Treasure chests**: 10 per level, with gold bands, a padlock and a twinkle so you can tell they break. 2 drop a mega heart (full hearts), the rest drop a gem.
-- **Easy mode**: run out of hearts and you go back to the checkpoint instead of the start of the level.
+- **Easy and hard**: picked on the title screen, each with its own save. Easy: run out of hearts and you go back to the checkpoint, more bombs and spears. Hard: made-up levels as tough as level 3, 1 bomb every 30 seconds, 1 spear every 10 seconds, woof wears off after 2 seconds and bosses laugh at it.
+- **Shield**: hold down. Blocks bad guys and boss throws, not spikes or falling.
+- **Costumes, bad guys and bosses for every theme** (Evie approved them): see the table in README.md.
+- All 8 themes take turns in the made-up levels.
 - **Victory dance**: Rhubarb hops, waves, does can-can kicks, twirls and says "Ta-da!" to a little tune, then flies off.
 - Meow was taken out.
 - **Saving**: the game remembers your level and gems. The title screen has Carry on and New game (tap twice to start over).
@@ -31,7 +34,7 @@ A game made by Evie and Grant.
 
 ## Questions to figure out together
 - What's the story? Why is Rhubarb running to his spaceship? Who are the bad guys?
-- Does Captain Gloop need a better name?
+- Do the boss names need changing? (General Grumble, The Crystal King, Captain Gloop, Captain Hookbeard, The Goblin King, The Snow Grump, Master Kaboom, The Party Crasher King)
 - Do the bad guys have a name?
 - Do gems do anything (extra hearts, unlock stuff)?
 
