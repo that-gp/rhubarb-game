@@ -13,9 +13,10 @@ When the game changes, bump `VERSION` in `sw.js` so devices pick up the new copy
 
 ## Controls
 - Move: the joystick in the bottom-right corner, or the arrow keys
-- Jump: push the joystick up, or press Space or Up
+- Jump: the big Jump button (hold it for a higher jump), push the joystick up, or press Space or Up
 - Shield: hold the joystick down, or hold the Down arrow. Rhubarb stands still and nothing can hurt him except spikes and falling. He can't attack while it's up.
 - Action buttons in the bottom-left corner: Woof (B), Spin (X), Cartwheel (C), Punch / kick (Z), Rhubarb bomb (F), Asparagus (A)
+- Cartwheel: a flipping jump that zooms forward. It has a 1.5 second cooldown (the button fades and its bar fills until it's ready). Press Spin in the middle of a cartwheel to spin out of it and float a lot further.
 - Bombs and asparagus spears run out and recharge one at a time. The number on the button is how many you've got, and the bar along the bottom fills as the next one comes back.
 - Menu: the ⌂ button in the top-right corner (tap it twice)
 - Music on or off: the ♪ button in the top-right corner, or M
@@ -29,14 +30,14 @@ Pick one on the title screen (or press E or H). Each keeps its own progress, and
 | Made-up levels (4 onwards) | Gentle | As tough as level 3 |
 | Rhubarb bombs | Hold 2, one back every 10 seconds | Hold 1, back after 30 seconds |
 | Asparagus spears | Hold 3, one back every 1.7 seconds | Hold 1, back after 10 seconds |
-| Woof | Bad guys run for 2.5 seconds | Bad guys run for 2 seconds, and bosses just laugh |
+| Woof | Bad guys run for 2.5 seconds | Bad guys run for 2 seconds |
 
 Saves live in the browser on that device, so they don't follow you between devices, and clearing Safari's website data wipes them.
 
 ## Levels
 Every level has 10 treasure chests. Smash them with a punch, kick, spin, cartwheel, bomb or asparagus spear. 2 hold a mega heart that fills your hearts back up, and the rest hold a gem. Finish a level and Rhubarb does a victory dance.
 
-Levels 1–3 are made by hand. After that the game makes new levels as you go, taking turns through all 8 themes: Mermaid Island, Fairy Land, Let It Snow, Firework Sparkles, Birthday Party, Purple Planet, Crystal Caves and Moon Base. Every 3rd level ends with a boss fight.
+Levels 1–3 are made by hand. After that the game makes new levels as you go, taking turns through all 8 themes: Mermaid Island, Fairy Land, Let It Snow, Firework Sparkles, Birthday Party, Purple Planet, Crystal Caves and Moon Base. Every 3rd level ends with a boss fight. Woof makes the boss run away for a second, and a rhubarb bomb leaves him dizzy for a second, so he can't move or hurt you: that's your chance to punch him.
 
 Each theme has its own tune (made in the browser with no sound files), its own costume for Rhubarb, its own kind of bad guy, and its own boss:
 

@@ -21,9 +21,11 @@ A game made by Evie and Grant.
 - 3 hearts per level. Fall in a hole or get hit and you lose one. There's a checkpoint flag halfway.
 - Collect gems. Get to Rhubarb's spaceship at the end of each level to finish it.
 - After level 3 the levels keep coming forever, made up by the game. They aren't harder. The themes go in turn: Mermaid Island, Fairy Land, Let It Snow, Firework Sparkles, Birthday Party.
-- **Bosses**: a giant bad guy at the end of every 3rd level, a different one for each theme. Force fields lock you in until he's beaten. He throws things and stomps. Bombs do the most damage. Woof scares him on easy; on hard he just laughs.
+- **Bosses**: a giant bad guy at the end of every 3rd level, a different one for each theme. Force fields lock you in until he's beaten. He throws things and stomps. Bombs do the most damage. Woof makes him run away for a second. A rhubarb bomb leaves him dizzy for a second (he can't move or hurt you).
 - **Treasure chests**: 10 per level, with gold bands, a padlock and a twinkle so you can tell they break. 2 drop a mega heart (full hearts), the rest drop a gem.
-- **Easy and hard**: picked on the title screen, each with its own save. Easy: run out of hearts and you go back to the checkpoint, more bombs and spears. Hard: made-up levels as tough as level 3, 1 bomb every 30 seconds, 1 spear every 10 seconds, woof wears off after 2 seconds and bosses laugh at it.
+- **Easy and hard**: picked on the title screen, each with its own save. Easy: run out of hearts and you go back to the checkpoint, more bombs and spears. Hard: made-up levels as tough as level 3, 1 bomb every 30 seconds, 1 spear every 10 seconds, woof wears off after 2 seconds.
+- **Jump button** (added after a developer's feedback that joystick-up felt janky). Woof stays.
+- **Cartwheel**: 1.5 second cooldown. If you press it just before landing, it happens when you land. Press Spin mid-cartwheel to spin out of it for an extra long jump.
 - **Shield**: hold down. Blocks bad guys and boss throws, not spikes or falling.
 - **Costumes, bad guys and bosses for every theme** (Evie approved them): see the table in README.md.
 - All 8 themes take turns in the made-up levels.
